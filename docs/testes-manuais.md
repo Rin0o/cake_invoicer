@@ -9,6 +9,8 @@ Preparar: o telemóvel deve ter dados de uma versão anterior, para testar a atu
 
 - [ ] Instalar o APK novo **por cima** da versão anterior: a instalação é aceite.
 - [ ] Os orçamentos, o catálogo e as definições continuam lá, com os mesmos totais.
+- [ ] (1.0.0 → 1.1.0) Os itens do catálogo mantêm a unidade e o preço, e as receitas o custo. O PDF
+      continua igual enquanto não se escolher um logótipo.
 - [ ] (0.2.0 → 1.0.0) A app aparece no telemóvel como **CakeForCash**, com o mesmo ícone, e
       continua em português. Os orçamentos enviados mantêm a referência que o cliente recebeu e
       os entregues e recusados estão nos seus separadores.

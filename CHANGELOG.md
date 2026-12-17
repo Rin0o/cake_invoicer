@@ -17,6 +17,10 @@ Cada versão distribuída tem também um `android.versionCode` (em `app.json`) m
 
 ## [Por lançar]
 
+## [1.1.0] — 2026-12-17
+
+Itens ao metro e logótipo próprio no PDF.
+
 **Para atualizar:** instalar o APK novo por cima do anterior (exportar antes um backup). Esta versão
 traz módulos nativos novos (galeria e imagens), por isso não chega uma atualização OTA.
 

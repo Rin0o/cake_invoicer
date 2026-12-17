@@ -20,7 +20,7 @@ no telemóvel.
 - Em português, inglês, espanhol e francês (ecrãs, PDF e texto para o cliente).
 - Backup e restauro em JSON.
 
-Versão atual: **1.0.0** (ver o [CHANGELOG](CHANGELOG.md)). Ideias para as próximas (rever o PDF,
+Versão atual: **1.1.0** (ver o [CHANGELOG](CHANGELOG.md)). Ideias para as próximas (rever o PDF,
 backup automático…) na
 [especificação](Especificação%20—%20App%20de%20Orçamentação%20de%20Bolos.md#7-plano-de-rollout).
 

@@ -1,6 +1,6 @@
 # Especificação — App de Orçamentação de Bolos
 
-Nov 19, 2026 · @Pedro Rino · atualizada para a versão 1.0.0 (Nov 21, 2026)
+Nov 19, 2026 · @Pedro Rino · atualizada para a versão 1.1.0 (Dez 17, 2026)
 
 ## 1. Visão geral e âmbito
 
@@ -162,7 +162,7 @@ Três fases incrementais; cada uma termina com um APK instalado e em uso.
 3. **Melhorias:** a partir do uso real.
    - Feito na 0.2.0: cliente a partir dos contactos, calendário para a data de entrega, número do orçamento e título interno do pedido.
    - Feito na 1.0.0 (primeira versão estável): nome CakeForCash e banner ao abrir; quatro idiomas; referência para o cliente em vez do número; listas de abertos, entregues e recusados, com a data do estado; marca no PDF (nome do negócio no topo, paleta de cores, contactos no fundo).
-   - Feito depois da 1.0.0 (por lançar): itens ao metro; logótipo próprio no PDF.
+   - Feito na 1.1.0: itens ao metro; logótipo próprio no PDF, com opção de esconder o nome.
    - Ideias seguintes: rever o aspeto e o conteúdo do PDF; backup automático periódico; estatísticas.
 
 ## 8. Requisitos não funcionais e questões em aberto
