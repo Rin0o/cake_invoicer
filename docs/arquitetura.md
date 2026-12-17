@@ -79,6 +79,8 @@ Um orçamento antigo tem de dar sempre o mesmo valor. Por isso:
   PNG se puder ter transparência, JPEG se for fotografia. O template só aceita um data URI de
   imagem válido, porque o valor pode vir de um ficheiro de backup. O seletor do Android não precisa
   de permissões; a câmara e o microfone do `expo-image-picker` estão bloqueados no `app.json`.
+  `pdf_mostrar_nome = 0` esconde o nome no PDF, mas só quando há logótipo: removê-lo nunca deixa o
+  PDF sem identificação. O resumo em texto leva sempre o nome.
 
 ## Número, pedido e dados do cliente
 

@@ -124,6 +124,8 @@ export const pt = {
     escolherLogotipo: 'Escolher da galeria',
     trocarLogotipo: 'Trocar',
     logotipoInvalido: 'Não foi possível ler a imagem. Escolha outra (PNG ou JPEG).',
+    mostrarNome: 'Mostrar o nome no PDF',
+    ajudaMostrarNome: 'Desligue se o logótipo já tiver o nome. No resumo em texto, o nome aparece sempre.',
     corPdf: 'Cor do PDF',
     contactosPdf: 'Contactos no PDF',
     ajudaContactos: 'Aparecem no fundo do PDF. Os que ficarem vazios não aparecem.',

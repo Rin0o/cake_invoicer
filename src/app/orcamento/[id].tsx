@@ -237,6 +237,7 @@ export default function EditarOrcamento() {
           {
             nomeNegocio: d.nome_negocio,
             logotipo: d.logotipo,
+            mostrarNome: !!d.pdf_mostrar_nome,
             cor: d.pdf_cor,
             contactos: {
               telefone: d.contacto_telefone,

@@ -182,6 +182,11 @@ export const MIGRATIONS: string[] = [
   `
   ALTER TABLE definicoes ADD COLUMN logotipo TEXT NOT NULL DEFAULT '';
   `,
+
+  // v9 — mostrar o nome do negócio no PDF quando há logótipo (0 se o logótipo já tiver o nome).
+  `
+  ALTER TABLE definicoes ADD COLUMN pdf_mostrar_nome INTEGER NOT NULL DEFAULT 1;
+  `,
 ];
 
 export const VERSAO_SCHEMA = MIGRATIONS.length;

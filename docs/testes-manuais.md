@@ -55,6 +55,8 @@ Preparar: o telemóvel deve ter dados de uma versão anterior, para testar a atu
 - [ ] Logótipo: escolher um PNG com fundo transparente. Aparece nas Definições; depois de guardar,
       aparece no topo do PDF, por cima do nome, sem fundo preto nem deformado.
 - [ ] Repetir com uma fotografia tirada ao alto (não fica rodada) e com um logótipo largo e baixo.
+- [ ] Com logótipo, desligar "Mostrar o nome no PDF" e guardar: o PDF fica só com o logótipo e o
+      resumo em texto mantém o nome. Remover o logótipo: a opção desaparece e o nome volta ao PDF.
 - [ ] Cancelar a galeria não muda nada. "Remover" e guardar: o PDF fica como antes. A app não pede
       permissões de fotografias, câmara ou microfone.
 - [ ] Exportar o backup e restaurar: o logótipo continua lá.

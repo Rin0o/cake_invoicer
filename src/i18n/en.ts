@@ -118,6 +118,8 @@ export const en: Textos = {
     escolherLogotipo: 'Choose from gallery',
     trocarLogotipo: 'Change',
     logotipoInvalido: 'The image could not be read. Choose another one (PNG or JPEG).',
+    mostrarNome: 'Show the name on the PDF',
+    ajudaMostrarNome: 'Turn off if the logo already includes the name. The text summary always shows the name.',
     corPdf: 'PDF colour',
     contactosPdf: 'Contacts on the PDF',
     ajudaContactos: 'Shown at the bottom of the PDF. Empty ones are left out.',

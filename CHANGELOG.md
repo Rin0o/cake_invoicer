@@ -27,11 +27,14 @@ traz módulos nativos novos (galeria e imagens), por isso não chega uma atualiz
 - **Logótipo no PDF**: em Definições → O seu negócio, escolher uma imagem da galeria. Aparece no topo
   do PDF, por cima do nome, também nos orçamentos antigos. Vai no backup. A app não pede permissões
   para isto: só recebe a imagem escolhida.
+- **Mostrar o nome no PDF**: se o logótipo já tiver o nome do negócio, esta opção (por baixo do
+  logótipo) evita que apareça duas vezes. O resumo em texto continua a levar o nome.
 
 ### Schema da base de dados
 
 - v7: `items.unidade` passa a aceitar `m`.
 - v8: coluna nova `definicoes.logotipo`.
+- v9: coluna nova `definicoes.pdf_mostrar_nome`.
 
 ## [1.0.0] — 2026-11-21
 

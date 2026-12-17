@@ -28,7 +28,7 @@ export const TABELAS: Record<string, string[]> = {
   definicoes: [
     'id', 'valor_hora_cent', 'custo_indireto_pct', 'margem_pct', 'moeda', 'nome_negocio', 'pdf_cor',
     'contacto_telefone', 'contacto_email', 'contacto_instagram', 'contacto_facebook', 'contacto_tiktok',
-    'contacto_site', 'idioma', 'logotipo',
+    'contacto_site', 'idioma', 'logotipo', 'pdf_mostrar_nome',
   ],
   items: ['id', 'tipo', 'nome', 'unidade', 'preco_unidade_cent', 'ativo', 'atualizado_em'],
   receitas: ['id', 'nome', 'notas', 'atualizado_em'],
@@ -160,6 +160,10 @@ const ATUALIZAR_BACKUP: ((t: Backup['tabelas']) => void)[] = [
   // por isso substitui-se, em vez de só preencher.
   (t) => {
     t.definicoes = (t.definicoes ?? []).map((d) => ({ ...d, logotipo: '' }));
+  },
+  // v8 → v9: mostrar o nome no PDF (mesma regra da migração)
+  (t) => {
+    t.definicoes = (t.definicoes ?? []).map((d) => ({ pdf_mostrar_nome: 1, ...d }));
   },
 ];
 

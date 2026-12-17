@@ -31,6 +31,8 @@ export interface DadosPdf {
   nomeNegocio: string;
   /** Imagem como data URI, por cima do nome. Vazio: sem logótipo. */
   logotipo: string;
+  /** `false` esconde o nome quando há logótipo (que já o pode ter). Sem logótipo não conta. */
+  mostrarNome: boolean;
   /** Id da cor, ver `CORES_PDF`. */
   cor: string;
   contactos: ContactosNegocio;
@@ -85,9 +87,10 @@ export function htmlOrcamento(d: DadosPdf): string {
   const t = textos();
   const cor = corPdf(d.cor);
   const nome = d.nomeNegocio.trim();
+  const temLogotipo = logotipoValido(d.logotipo);
   const topo = [
-    logotipoValido(d.logotipo) ? `<img class="logotipo" src="${d.logotipo}" alt="">` : '',
-    nome ? `<div class="marca">${e(nome)}</div>` : '',
+    temLogotipo ? `<img class="logotipo" src="${d.logotipo}" alt="">` : '',
+    nome && (d.mostrarNome || !temLogotipo) ? `<div class="marca">${e(nome)}</div>` : '',
   ].join('');
   const contactos = linhasContactos(d.contactos);
   const linhasBolos = d.bolos

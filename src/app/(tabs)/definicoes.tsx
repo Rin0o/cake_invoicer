@@ -2,7 +2,7 @@ import { useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useState } from 'react';
 import { Alert, ScrollView, StyleSheet, View } from 'react-native';
-import { Button, Divider, HelperText, Text, TextInput } from 'react-native-paper';
+import { Button, Divider, HelperText, Switch, Text, TextInput } from 'react-native-paper';
 
 import { escolherBackup, exportarBackup, restaurarBackup } from '@/backup/backup';
 import {
@@ -67,6 +67,7 @@ export default function Definicoes() {
   const [nomeNegocio, setNomeNegocio] = useState('');
   const [corPdf, setCorPdf] = useState(COR_PDF_POR_OMISSAO);
   const [logotipo, setLogotipo] = useState('');
+  const [mostrarNome, setMostrarNome] = useState(true);
   const [contactos, setContactos] = useState(CONTACTOS_VAZIOS);
   const [erro, setErro] = useState<string | null>(null);
   const [aOcupar, setAOcupar] = useState(false);
@@ -81,6 +82,7 @@ export default function Definicoes() {
         setNomeNegocio(d.nome_negocio);
         setCorPdf(d.pdf_cor);
         setLogotipo(d.logotipo);
+        setMostrarNome(!!d.pdf_mostrar_nome);
         setContactos(contactosDe(d));
         setErro(null);
       })
@@ -122,6 +124,7 @@ export default function Definicoes() {
         nome_negocio: nomeNegocio.trim(),
         pdf_cor: corPdf,
         logotipo,
+        pdf_mostrar_nome: mostrarNome ? 1 : 0,
         ...limpos,
       });
       avisar(t.definicoes.guardadas);
@@ -211,6 +214,21 @@ export default function Definicoes() {
       </View>
 
       <CampoLogotipo valor={logotipo} aoMudar={setLogotipo} />
+      {logotipo ? (
+        <View style={styles.linha}>
+          <View style={styles.flex}>
+            <Text variant="bodyLarge">{t.definicoes.mostrarNome}</Text>
+            <Text variant="bodySmall" style={styles.secundario}>
+              {t.definicoes.ajudaMostrarNome}
+            </Text>
+          </View>
+          <Switch
+            value={mostrarNome}
+            onValueChange={setMostrarNome}
+            accessibilityLabel={t.definicoes.mostrarNome}
+          />
+        </View>
+      ) : null}
 
       <View style={styles.grupo}>
         <Text variant="titleSmall">{t.definicoes.corPdf}</Text>
@@ -262,6 +280,8 @@ const styles = StyleSheet.create({
   conteudo: { padding: espaco.m, gap: espaco.m, paddingBottom: espaco.l * 2 },
   titulo: { marginTop: espaco.s },
   grupo: { gap: espaco.s },
+  linha: { flexDirection: 'row', alignItems: 'center', gap: espaco.m },
+  flex: { flex: 1 },
   divisor: { marginVertical: espaco.s },
   secundario: { color: tema.colors.onSurfaceVariant },
 });

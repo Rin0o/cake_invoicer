@@ -170,6 +170,7 @@ describe('PDF e texto para o cliente noutro idioma', () => {
     const html = htmlOrcamento({
       nomeNegocio: 'Doces',
       logotipo: '',
+      mostrarNome: true,
       cor: 'marinho',
       contactos: { telefone: '', email: '', instagram: '', facebook: '', tiktok: '', site: '' },
       referencia: '2026-QJQX',

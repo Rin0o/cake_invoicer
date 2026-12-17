@@ -221,7 +221,7 @@ describe('orçamentos', () => {
       valor_hora_cent: 1500, custo_indireto_pct: 12, margem_pct: 25, nome_negocio: 'Doces da Avó',
       pdf_cor: 'lilas', contacto_telefone: '912 345 678', contacto_email: 'ola@doces.pt',
       contacto_instagram: '@docesdaavo', contacto_facebook: 'Doces da Avó', contacto_tiktok: '@doces',
-      contacto_site: 'doces.pt', logotipo: '',
+      contacto_site: 'doces.pt', logotipo: '', pdf_mostrar_nome: 0,
     };
     await repo.guardarDefinicoes(db, novas);
     expect(await repo.obterDefinicoes(db)).toEqual({ id: 1, moeda: 'EUR', idioma: '', ...novas });
@@ -885,6 +885,23 @@ describe('backup', () => {
     expect((await repo.obterDefinicoes(destino)).logotipo).toBe(logotipo);
     await restaurarBackup(destino, validarBackup(v7, VERSAO_SCHEMA));
     expect((await repo.obterDefinicoes(destino)).logotipo).toBe('');
+  });
+
+  it('o backup inclui a opção de mostrar o nome no PDF; um backup v8 fica com ela ligada', async () => {
+    const origem = await novaBase();
+    const { moeda: _moeda, idioma: _idioma, ...atuais } = await repo.obterDefinicoes(origem);
+    expect(atuais.pdf_mostrar_nome).toBe(1);
+    await repo.guardarDefinicoes(origem, { ...atuais, pdf_mostrar_nome: 0 });
+    const atual = JSON.parse(JSON.stringify(await gerarBackup(origem))) as backupModulo.Backup;
+    const v8 = JSON.parse(JSON.stringify(atual)) as backupModulo.Backup;
+    v8.versao_schema = 8;
+    v8.tabelas.definicoes = v8.tabelas.definicoes.map(({ pdf_mostrar_nome: _m, ...linha }) => linha);
+
+    const destino = await novaBase();
+    await restaurarBackup(destino, validarBackup(atual, VERSAO_SCHEMA));
+    expect((await repo.obterDefinicoes(destino)).pdf_mostrar_nome).toBe(0);
+    await restaurarBackup(destino, validarBackup(v8, VERSAO_SCHEMA));
+    expect((await repo.obterDefinicoes(destino)).pdf_mostrar_nome).toBe(1);
   });
 
   it('recusa ficheiros que não são backups ou de versões mais recentes', () => {

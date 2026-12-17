@@ -118,6 +118,8 @@ export const es: Textos = {
     escolherLogotipo: 'Elegir de la galería',
     trocarLogotipo: 'Cambiar',
     logotipoInvalido: 'No se ha podido leer la imagen. Elige otra (PNG o JPEG).',
+    mostrarNome: 'Mostrar el nombre en el PDF',
+    ajudaMostrarNome: 'Desactívalo si el logotipo ya incluye el nombre. En el resumen en texto, el nombre aparece siempre.',
     corPdf: 'Color del PDF',
     contactosPdf: 'Contactos en el PDF',
     ajudaContactos: 'Aparecen al pie del PDF. Los que queden vacíos no aparecen.',
