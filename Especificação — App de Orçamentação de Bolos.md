@@ -1,6 +1,6 @@
 # Especificação — App de Orçamentação de Bolos
 
-Nov 19, 2026 · @Pedro Rino · atualizada para a versão 1.0.0 (Nov 21, 2026)
+Nov 19, 2026 · @Pedro Rino · atualizada para a versão 1.1.0 (Dez 17, 2026)
 
 ## 1. Visão geral e âmbito
 
@@ -20,7 +20,7 @@ Nov 19, 2026 · @Pedro Rino · atualizada para a versão 1.0.0 (Nov 21, 2026)
 | RF03 | Atualizar preços | Editar o preço de um item substitui o valor atual; orçamentos já criados não mudam |
 | RF04 | Valor do tempo e margem | Valor/hora, margem por omissão e custo indireto configuráveis nas definições |
 | RF05 | Criar orçamento | Cliente, contacto (ambos podem vir dos contactos do telemóvel, copiados), título interno do pedido (ex.: "Aniversário 5 anos"), data de entrega (escrita ou escolhida no calendário), notas, margem (pré-preenchida com a das definições, ajustável); um ou mais bolos. Cada orçamento recebe ao ser criado um **número** sequencial por ano ("2026-014"), que nunca é reutilizado (nem depois de apagar). O número é interno: o cliente recebe uma **referência** ("2026-QJQX") calculada a partir dele, que não revela quantos orçamentos há |
-| RF06 | Bolos do orçamento | Cada bolo tem nome (ex.: "Bolo 1 — chocolate"), lista de ingredientes/materiais com a quantidade usada e o tempo de trabalho |
+| RF06 | Bolos do orçamento | Cada bolo tem nome (ex.: "Bolo 1 — chocolate"), lista de ingredientes/materiais com a quantidade usada e o tempo de trabalho. Ao adicionar, os ingredientes e os materiais estão em separadores, com pesquisa |
 | RF07 | Linha livre | Linha com descrição e valor, para custos que não estão no catálogo |
 | RF08 | Cálculo automático | Valor de cada linha, custo por bolo, total do orçamento |
 | RF09 | Ajuste dos valores finais | Preço final de cada bolo editável e guardado; mostra a diferença face ao calculado, avisa se ficar abaixo do custo e permite repor o valor calculado |
@@ -162,7 +162,7 @@ Três fases incrementais; cada uma termina com um APK instalado e em uso.
 3. **Melhorias:** a partir do uso real.
    - Feito na 0.2.0: cliente a partir dos contactos, calendário para a data de entrega, número do orçamento e título interno do pedido.
    - Feito na 1.0.0 (primeira versão estável): nome CakeForCash e banner ao abrir; quatro idiomas; referência para o cliente em vez do número; listas de abertos, entregues e recusados, com a data do estado; marca no PDF (nome do negócio no topo, paleta de cores, contactos no fundo).
-   - Feito depois da 1.0.0 (por lançar): itens ao metro; logótipo próprio no PDF.
+   - Feito na 1.1.0: itens ao metro; logótipo próprio no PDF, com opção de esconder o nome; ingredientes e materiais em separadores ao adicionar a um bolo.
    - Ideias seguintes: rever o aspeto e o conteúdo do PDF; backup automático periódico; estatísticas.
 
 ## 8. Requisitos não funcionais e questões em aberto

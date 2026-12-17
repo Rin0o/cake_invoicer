@@ -17,6 +17,10 @@ Cada versão distribuída tem também um `android.versionCode` (em `app.json`) m
 
 ## [Por lançar]
 
+## [1.1.0] — 2026-12-17
+
+Itens ao metro, logótipo próprio no PDF e ingredientes separados dos materiais ao adicionar a um bolo.
+
 **Para atualizar:** instalar o APK novo por cima do anterior (exportar antes um backup). Esta versão
 traz módulos nativos novos (galeria e imagens), por isso não chega uma atualização OTA.
 
@@ -29,6 +33,12 @@ traz módulos nativos novos (galeria e imagens), por isso não chega uma atualiz
   para isto: só recebe a imagem escolhida.
 - **Mostrar o nome no PDF**: se o logótipo já tiver o nome do negócio, esta opção (por baixo do
   logótipo) evita que apareça duas vezes. O resumo em texto continua a levar o nome.
+
+### Alterado
+
+- **Escolher item**: ao adicionar a um bolo ou a uma receita, os ingredientes e os materiais passam a
+  estar em separadores, cada um com a sua lista e pesquisa. Abre no último separador usado; se só
+  houver resultados no outro, um botão leva até lá.
 
 ### Schema da base de dados
 

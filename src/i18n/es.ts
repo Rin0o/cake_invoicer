@@ -237,7 +237,7 @@ export const es: Textos = {
     guardada: 'Línea guardada',
     adicionada: 'Línea añadida',
     escolherItem: 'Elegir artículo',
-    pesquisarItem: 'Buscar ingrediente o material',
+    verNoOutro: (n: number, separador: string) => `Ver ${n} en ${separador}`,
     catalogoVazio: 'El catálogo está vacío. Añade ingredientes y materiales en la pestaña Catálogo.',
     quantidade: 'Cantidad',
     quantidadeUsada: 'Cantidad usada',
