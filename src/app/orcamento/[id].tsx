@@ -231,11 +231,13 @@ export default function EditarOrcamento() {
     setAGerar(true);
     try {
       if (como === 'pdf') {
-        // Nome, cor e contactos vêm das definições atuais (não do orçamento): ver template.ts.
+        // Nome, logótipo, cor e contactos vêm das definições atuais (não do orçamento): ver template.ts.
         const d = await obterDefinicoes(db);
         await partilharPdf(
           {
             nomeNegocio: d.nome_negocio,
+            logotipo: d.logotipo,
+            mostrarNome: !!d.pdf_mostrar_nome,
             cor: d.pdf_cor,
             contactos: {
               telefone: d.contacto_telefone,

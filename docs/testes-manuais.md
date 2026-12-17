@@ -22,7 +22,10 @@ Preparar: o telemóvel deve ter dados de uma versão anterior, para testar a atu
 
 ## Catálogo
 
-- [ ] Criar um ingrediente em €/kg, um em €/l e um material em €/un.
+- [ ] Criar um ingrediente em €/kg, um em €/l e materiais em €/un e em €/m.
+- [ ] Os quatro botões de unidade (kg, litro, metro, unidade) cabem sem cortar, nos quatro idiomas e
+      num telemóvel pequeno.
+- [ ] Fita a 0,80 €/m: num bolo, 75 cm dão 0,60 €; mudar para m e voltar a cm funciona.
 - [ ] Preço com vírgula (`1,20`) e com ponto (`1.20`) dá o mesmo resultado.
 - [ ] Nome vazio ou preço inválido mostram erro e não guardam.
 - [ ] Pesquisar encontra o item; mudar entre Ingredientes e Materiais filtra a lista.
@@ -49,6 +52,14 @@ Preparar: o telemóvel deve ter dados de uma versão anterior, para testar a atu
       valores novos e os **antigos** não mudam.
 - [ ] O nome do negócio aparece no texto partilhado e no topo do PDF.
 - [ ] Escolher outra cor do PDF e guardar: o próximo PDF (também de um orçamento antigo) usa essa cor.
+- [ ] Logótipo: escolher um PNG com fundo transparente. Aparece nas Definições; depois de guardar,
+      aparece no topo do PDF, por cima do nome, sem fundo preto nem deformado.
+- [ ] Repetir com uma fotografia tirada ao alto (não fica rodada) e com um logótipo largo e baixo.
+- [ ] Com logótipo, desligar "Mostrar o nome no PDF" e guardar: o PDF fica só com o logótipo e o
+      resumo em texto mantém o nome. Remover o logótipo: a opção desaparece e o nome volta ao PDF.
+- [ ] Cancelar a galeria não muda nada. "Remover" e guardar: o PDF fica como antes. A app não pede
+      permissões de fotografias, câmara ou microfone.
+- [ ] Exportar o backup e restaurar: o logótipo continua lá.
 - [ ] Preencher só o telefone e o Instagram (como "@nome" e depois como link do perfil): o fundo do
       PDF mostra "912 345 678 · Instagram @nome". Os contactos vazios não aparecem.
 - [ ] Os nomes das oito cores cabem por baixo dos círculos, sem cortar (num telemóvel pequeno).

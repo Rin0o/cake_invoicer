@@ -2,11 +2,11 @@
  * HTML do orçamento em PDF para o cliente. Módulo puro (testado sem telemóvel);
  * a geração do ficheiro está em `pdf.ts`.
  *
- * Mostra o nome do negócio no topo, o número do orçamento, os preços finais de cada bolo, o
+ * Mostra o logótipo e o nome do negócio no topo (se existirem), o número do orçamento, os preços finais de cada bolo, o
  * total e, no fundo, os contactos do negócio. Sem nome do cliente, título do pedido, notas
  * internas nem detalhe de ingredientes.
  *
- * O nome, a cor e os contactos são sempre os das definições atuais (não ficam guardados no
+ * O logótipo, o nome, a cor e os contactos são sempre os das definições atuais (não ficam guardados no
  * orçamento): são a apresentação do negócio, não fazem parte do preço.
  */
 import { formatarData, formatarEuroInteiro } from '@/domain/format';
@@ -14,6 +14,7 @@ import type { OrcamentoCalculado } from '@/domain/pricing';
 import { textos } from '@/i18n';
 
 import { corPdf } from './cores';
+import { logotipoValido } from './logotipo';
 
 /** Contactos do negócio, como estão nas definições. Os vazios não aparecem. */
 export interface ContactosNegocio {
@@ -28,6 +29,10 @@ export interface ContactosNegocio {
 export interface DadosPdf {
   /** Nome do negócio, em destaque no topo. Vazio: só o título "Orçamento". */
   nomeNegocio: string;
+  /** Imagem como data URI, por cima do nome. Vazio: sem logótipo. */
+  logotipo: string;
+  /** `false` esconde o nome quando há logótipo (que já o pode ter). Sem logótipo não conta. */
+  mostrarNome: boolean;
   /** Id da cor, ver `CORES_PDF`. */
   cor: string;
   contactos: ContactosNegocio;
@@ -82,6 +87,11 @@ export function htmlOrcamento(d: DadosPdf): string {
   const t = textos();
   const cor = corPdf(d.cor);
   const nome = d.nomeNegocio.trim();
+  const temLogotipo = logotipoValido(d.logotipo);
+  const topo = [
+    temLogotipo ? `<img class="logotipo" src="${d.logotipo}" alt="">` : '',
+    nome && (d.mostrarNome || !temLogotipo) ? `<div class="marca">${e(nome)}</div>` : '',
+  ].join('');
   const contactos = linhasContactos(d.contactos);
   const linhasBolos = d.bolos
     .map(
@@ -107,6 +117,7 @@ export function htmlOrcamento(d: DadosPdf): string {
   * { box-sizing: border-box; }
   body { font-family: sans-serif; color: ${cor.texto}; font-size: 12pt; margin: 0; }
   header { text-align: center; margin: 4mm 0 2mm; }
+  .logotipo { display: block; margin: 0 auto 3mm; max-width: 80mm; max-height: 35mm; }
   .marca { color: ${cor.principal}; font-family: serif; font-size: 26pt; line-height: 1.2; }
   h1 { color: ${cor.principal}; font-size: 20pt; font-weight: normal; margin: 4mm 0 6mm; text-align: center; letter-spacing: 1px; }
   .dados { margin-bottom: 8mm; line-height: 1.7; }
@@ -124,7 +135,7 @@ export function htmlOrcamento(d: DadosPdf): string {
 </style>
 </head>
 <body>
-${nome ? `<header><div class="marca">${e(nome)}</div></header>` : ''}
+${topo ? `<header>${topo}</header>` : ''}
 <h1>${e(t.pdf.titulo)}</h1>
 <div class="dados">
 ${dados.join('\n')}

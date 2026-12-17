@@ -14,7 +14,7 @@ import {
   type TipoItem,
 } from '@/db/repo';
 import { centParaTexto, formatarPrecoUnidade, lerEurosParaCent } from '@/domain/format';
-import { simboloUnidade, type UnidadeItem } from '@/domain/units';
+import { simboloUnidade, UNIDADES_ITEM, type UnidadeItem } from '@/domain/units';
 import { textos } from '@/i18n';
 import { confirmar, mostrarErro } from '@/ui/confirmar';
 import { avisar } from '@/ui/Guardar';
@@ -125,7 +125,7 @@ export default function EditarItem() {
         <SegmentedButtons
           value={unidade}
           onValueChange={(v) => setUnidade(v as UnidadeItem)}
-          buttons={(['kg', 'l', 'un'] as const).map((u) => ({ value: u, label: t.unidades.nome[u] }))}
+          buttons={UNIDADES_ITEM.map((u) => ({ value: u, label: t.unidades.nome[u], labelStyle: styles.unidade }))}
         />
       </View>
 
@@ -145,7 +145,9 @@ export default function EditarItem() {
           <HelperText type="info">
             {unidade === 'un'
               ? t.item.exemploUnidade(formatarPrecoUnidade(25, 'un'), formatarPrecoUnidade(150, 'un'))
-              : t.item.exemploPeso(formatarPrecoUnidade(120, unidade), t.unidades.pequena[unidade])}
+              : unidade === 'm'
+                ? t.item.exemploComprimento(formatarPrecoUnidade(80, 'm'))
+                : t.item.exemploPeso(formatarPrecoUnidade(120, unidade), t.unidades.pequena[unidade])}
           </HelperText>
         )}
       </View>
@@ -178,6 +180,8 @@ export default function EditarItem() {
 const styles = StyleSheet.create({
   conteudo: { padding: espaco.m, gap: espaco.m },
   bloco: { gap: espaco.s },
+  /** Quatro botões: usa parte da margem interior, para os nomes caberem num ecrã estreito. */
+  unidade: { marginHorizontal: -12 },
   linha: { flexDirection: 'row', alignItems: 'center', gap: espaco.m },
   flex: { flex: 1 },
   secundario: { color: tema.colors.onSurfaceVariant },

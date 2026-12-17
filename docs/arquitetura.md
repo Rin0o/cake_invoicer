@@ -30,7 +30,7 @@ e as queries chamam `calcularOrcamento`; nunca fazem contas próprias.
 - Valores monetários guardados em **cêntimos inteiros** (`*_cent`). Percentagens em `REAL` (`30` = 30 %).
 - Os cálculos intermédios não são arredondados. Só o preço de cada bolo é arredondado ao euro
   (`arredondarAoEuro`), e o total é a soma desses preços.
-- As quantidades são guardadas **na unidade do item** (kg, l, un). A unidade em que foram escritas
+- As quantidades são guardadas **na unidade do item** (kg, l, m, un). A unidade em que foram escritas
   (`unidade_entrada`, ex.: g) fica guardada só para mostrar na interface.
 
 ## Cópia de preços (snapshot)
@@ -41,7 +41,7 @@ Um orçamento antigo tem de dar sempre o mesmo valor. Por isso:
 - Ao criar o orçamento, copiam-se `valor_hora_cent`, `indireto_pct` e `margem_pct` das definições.
 - `orcamentos.total_cent` e `total_calc_cent` são caches para a lista e a pesquisa, recalculados
   por `recalcularTotais` depois de cada escrita em `repo.ts`. A fonte de verdade são as linhas.
-- **Exceção:** o nome do negócio, a cor e os contactos do PDF não são copiados para o orçamento.
+- **Exceção:** o logótipo, o nome do negócio, a cor e os contactos do PDF não são copiados para o orçamento.
   São a apresentação do negócio, não fazem parte do preço: quem muda de contacto quer o novo também
   nos PDF de orçamentos antigos.
 - Preço editado à mão: `orcamento_bolos.preco_final_cent` (`null` = usa o calculado). Guarda-se também
@@ -68,11 +68,19 @@ Um orçamento antigo tem de dar sempre o mesmo valor. Por isso:
   o diálogo é o mesmo no editor e no toque longo da lista.
 - PDF: [src/pdf/template.ts](../src/pdf/template.ts) gera o HTML (puro, testado, escapa o texto);
   [src/pdf/pdf.ts](../src/pdf/pdf.ts) chama `expo-print`, dá ao ficheiro um nome legível e abre a
-  folha de partilha. Não há logótipo: o topo mostra o nome do negócio. A cor vem de
+  folha de partilha. O topo mostra o logótipo e o nome do negócio, se existirem. A cor vem de
   [src/pdf/cores.ts](../src/pdf/cores.ts): oito conjuntos de quatro cores (principal, texto,
   secundária, linhas), testados para contraste ≥ 4,5:1 sobre branco. Na base guarda-se só o id
   (`definicoes.pdf_cor`); um id desconhecido usa a cor por omissão. Os contactos do negócio vão para
   o rodapé, formatados por `linhasContactos` (aceita "@nome", "nome" ou o link do perfil).
+- **Logótipo** ([src/pdf/logotipo.ts](../src/pdf/logotipo.ts),
+  [src/ui/escolherLogotipo.ts](../src/ui/escolherLogotipo.ts)): a imagem da galeria é reduzida a
+  600 px e guardada em `definicoes.logotipo` como data URI, e não como ficheiro, para ir no backup.
+  PNG se puder ter transparência, JPEG se for fotografia. O template só aceita um data URI de
+  imagem válido, porque o valor pode vir de um ficheiro de backup. O seletor do Android não precisa
+  de permissões; a câmara e o microfone do `expo-image-picker` estão bloqueados no `app.json`.
+  `pdf_mostrar_nome = 0` esconde o nome no PDF, mas só quando há logótipo: removê-lo nunca deixa o
+  PDF sem identificação. O resumo em texto leva sempre o nome.
 
 ## Número, pedido e dados do cliente
 

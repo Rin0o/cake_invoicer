@@ -6,7 +6,7 @@
 por encomenda. Funciona sem internet e guarda tudo
 no telemóvel.
 
-- Catálogo de ingredientes e materiais com preço por kg, litro ou unidade.
+- Catálogo de ingredientes e materiais com preço por kg, litro, metro ou unidade.
 - Receitas reutilizáveis, aplicadas a um bolo com escala (ex.: 1,5×).
 - Orçamentos com vários bolos: quantidade usada de cada item, tempo de trabalho, custos indiretos e margem.
 - Preço final de cada bolo editável, com opção de repor o valor calculado.
@@ -15,13 +15,13 @@ no telemóvel.
   contactos do telemóvel e a data de entrega escolhe-se no calendário.
 - Estados (rascunho, enviado, aceite, recusado, entregue), com listas separadas de abertos,
   entregues e recusados, pesquisa e filtro.
-- Envio ao cliente em PDF (com o nome, a cor e os contactos do negócio) ou em texto, por WhatsApp,
+- Envio ao cliente em PDF (com o logótipo, o nome, a cor e os contactos do negócio) ou em texto, por WhatsApp,
   SMS ou email.
 - Em português, inglês, espanhol e francês (ecrãs, PDF e texto para o cliente).
 - Backup e restauro em JSON.
 
 Versão atual: **1.0.0** (ver o [CHANGELOG](CHANGELOG.md)). Ideias para as próximas (rever o PDF,
-logótipo próprio…) na
+backup automático…) na
 [especificação](Especificação%20—%20App%20de%20Orçamentação%20de%20Bolos.md#7-plano-de-rollout).
 
 | Documento | Conteúdo |

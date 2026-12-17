@@ -45,7 +45,7 @@ export function formatarEuro(cent: number): string {
   return `${negativo ? '−' : ''}${f.euro(`${agruparMilhares(String(euros))}${f.decimal}${resto}`)}`;
 }
 
-/** 120, "kg" → "1,20 €/kg". A unidade é a guardada ("kg", "l", "un"); o símbolo segue o idioma. */
+/** 120, "kg" → "1,20 €/kg". A unidade é a guardada ("kg", "l", "m", "un"); o símbolo segue o idioma. */
 export function formatarPrecoUnidade(cent: number, unidade: UnidadeEntrada): string {
   return `${formatarEuro(cent)}/${simboloUnidade(unidade)}`;
 }

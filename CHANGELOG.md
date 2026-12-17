@@ -17,6 +17,25 @@ Cada versão distribuída tem também um `android.versionCode` (em `app.json`) m
 
 ## [Por lançar]
 
+**Para atualizar:** instalar o APK novo por cima do anterior (exportar antes um backup). Esta versão
+traz módulos nativos novos (galeria e imagens), por isso não chega uma atualização OTA.
+
+### Adicionado
+
+- **Itens ao metro**: no catálogo, o preço de um ingrediente ou material pode ser por metro (€/m),
+  por exemplo para fitas e rendas. Nos bolos e nas receitas, a quantidade indica-se em cm ou m.
+- **Logótipo no PDF**: em Definições → O seu negócio, escolher uma imagem da galeria. Aparece no topo
+  do PDF, por cima do nome, também nos orçamentos antigos. Vai no backup. A app não pede permissões
+  para isto: só recebe a imagem escolhida.
+- **Mostrar o nome no PDF**: se o logótipo já tiver o nome do negócio, esta opção (por baixo do
+  logótipo) evita que apareça duas vezes. O resumo em texto continua a levar o nome.
+
+### Schema da base de dados
+
+- v7: `items.unidade` passa a aceitar `m`.
+- v8: coluna nova `definicoes.logotipo`.
+- v9: coluna nova `definicoes.pdf_mostrar_nome`.
+
 ## [1.0.0] — 2026-11-21
 
 Primeira versão estável: novo nome, quatro idiomas, listas separadas por estado e PDF com a marca

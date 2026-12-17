@@ -103,6 +103,30 @@ describe('migrations', () => {
     espiao.mockRestore();
   });
 
+  it('v7: aceita itens ao metro e mantém os itens e as ligações que já existiam', async () => {
+    const espiao = jest.spyOn(backupModulo, 'guardarBackupAutomatico').mockResolvedValue();
+    const db = abrirBaseDeTeste();
+    await db.execAsync('PRAGMA foreign_keys = ON');
+    for (let v = 0; v < 6; v++) await db.execAsync(MIGRATIONS[v]);
+    await db.execAsync('PRAGMA user_version = 6');
+    const farinha = await itemFarinha(db);
+    const oid = await repo.criarOrcamento(db);
+    await repo.adicionarLinhaItem(db, (await repo.obterOrcamento(db, oid))!.bolos[0].id, farinha, 1, 'kg');
+    const rid = await repo.criarReceita(db, 'Massa');
+    await repo.adicionarLinhaReceitaItem(db, rid, farinha.id, 0.5, 'g');
+    const fita = { tipo: 'material', nome: 'Fita', unidade: 'm', preco_unidade_cent: 80, ativo: 1 } as const;
+    await expect(repo.criarItem(db, fita)).rejects.toThrow('CHECK');
+
+    await migrar(db);
+
+    expect(await repo.obterItem(db, farinha.id)).toEqual(farinha);
+    expect((await repo.obterOrcamento(db, oid))!.bolos[0].linhas[0].item_id).toBe(farinha.id);
+    expect((await repo.obterReceita(db, rid))!.linhas[0].item_id).toBe(farinha.id);
+    expect((await repo.obterItem(db, await repo.criarItem(db, fita)))!.unidade).toBe('m');
+    await expect(repo.criarItem(db, { ...fita, unidade: 'cm' as 'm' })).rejects.toThrow('CHECK');
+    espiao.mockRestore();
+  });
+
   it('não volta a migrar uma base já atualizada', async () => {
     const db = await novaBase();
     await expect(migrar(db)).resolves.toBeUndefined();
@@ -197,7 +221,7 @@ describe('orçamentos', () => {
       valor_hora_cent: 1500, custo_indireto_pct: 12, margem_pct: 25, nome_negocio: 'Doces da Avó',
       pdf_cor: 'lilas', contacto_telefone: '912 345 678', contacto_email: 'ola@doces.pt',
       contacto_instagram: '@docesdaavo', contacto_facebook: 'Doces da Avó', contacto_tiktok: '@doces',
-      contacto_site: 'doces.pt',
+      contacto_site: 'doces.pt', logotipo: '', pdf_mostrar_nome: 0,
     };
     await repo.guardarDefinicoes(db, novas);
     expect(await repo.obterDefinicoes(db)).toEqual({ id: 1, moeda: 'EUR', idioma: '', ...novas });
@@ -843,6 +867,41 @@ describe('backup', () => {
     const d = await repo.obterDefinicoes(destino);
     expect(d.pdf_cor).toBe('coral');
     expect(d.contacto_instagram).toBe('@doces');
+  });
+
+  it('o backup inclui o logótipo; um backup v7 fica sem logótipo', async () => {
+    const logotipo = 'data:image/png;base64,iVBORw0KGgo=';
+    const origem = await novaBase();
+    const { moeda: _moeda, idioma: _idioma, ...atuais } = await repo.obterDefinicoes(origem);
+    expect(atuais.logotipo).toBe('');
+    await repo.guardarDefinicoes(origem, { ...atuais, logotipo });
+    const atual = JSON.parse(JSON.stringify(await gerarBackup(origem))) as backupModulo.Backup;
+    const v7 = JSON.parse(JSON.stringify(atual)) as backupModulo.Backup;
+    v7.versao_schema = 7;
+    v7.tabelas.definicoes = v7.tabelas.definicoes.map(({ logotipo: _l, ...linha }) => linha);
+
+    const destino = await novaBase();
+    await restaurarBackup(destino, validarBackup(atual, VERSAO_SCHEMA));
+    expect((await repo.obterDefinicoes(destino)).logotipo).toBe(logotipo);
+    await restaurarBackup(destino, validarBackup(v7, VERSAO_SCHEMA));
+    expect((await repo.obterDefinicoes(destino)).logotipo).toBe('');
+  });
+
+  it('o backup inclui a opção de mostrar o nome no PDF; um backup v8 fica com ela ligada', async () => {
+    const origem = await novaBase();
+    const { moeda: _moeda, idioma: _idioma, ...atuais } = await repo.obterDefinicoes(origem);
+    expect(atuais.pdf_mostrar_nome).toBe(1);
+    await repo.guardarDefinicoes(origem, { ...atuais, pdf_mostrar_nome: 0 });
+    const atual = JSON.parse(JSON.stringify(await gerarBackup(origem))) as backupModulo.Backup;
+    const v8 = JSON.parse(JSON.stringify(atual)) as backupModulo.Backup;
+    v8.versao_schema = 8;
+    v8.tabelas.definicoes = v8.tabelas.definicoes.map(({ pdf_mostrar_nome: _m, ...linha }) => linha);
+
+    const destino = await novaBase();
+    await restaurarBackup(destino, validarBackup(atual, VERSAO_SCHEMA));
+    expect((await repo.obterDefinicoes(destino)).pdf_mostrar_nome).toBe(0);
+    await restaurarBackup(destino, validarBackup(v8, VERSAO_SCHEMA));
+    expect((await repo.obterDefinicoes(destino)).pdf_mostrar_nome).toBe(1);
   });
 
   it('recusa ficheiros que não são backups ou de versões mais recentes', () => {

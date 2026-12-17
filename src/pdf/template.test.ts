@@ -14,6 +14,8 @@ function dados(extra: Partial<DadosPdf> = {}): DadosPdf {
   );
   return {
     nomeNegocio: 'Doces da Avó',
+    logotipo: '',
+    mostrarNome: true,
     cor: 'lilas',
     contactos: { ...SEM_CONTACTOS, telefone: '912 345 678', instagram: '@docesdaavo' },
     referencia: '2027-QJQX',
@@ -53,6 +55,28 @@ describe('htmlOrcamento', () => {
     expect(html).not.toContain('Entrega');
     expect(html).toContain('<h1>Orçamento</h1>');
     expect(html).toContain('não serve de fatura');
+  });
+
+  it('mostra o logótipo por cima do nome, ou sozinho', () => {
+    const logotipo = 'data:image/png;base64,iVBORw0KGgo=';
+    const img = `<img class="logotipo" src="${logotipo}" alt="">`;
+    expect(htmlOrcamento(dados({ logotipo }))).toContain(`<header>${img}<div class="marca">Doces da Avó</div></header>`);
+    expect(htmlOrcamento(dados({ logotipo, nomeNegocio: '' }))).toContain(`<header>${img}</header>`);
+  });
+
+  it('esconde o nome se pedido, mas só quando há logótipo', () => {
+    const logotipo = 'data:image/png;base64,iVBORw0KGgo=';
+    expect(htmlOrcamento(dados({ logotipo, mostrarNome: false }))).not.toContain('Doces da Avó');
+    expect(htmlOrcamento(dados({ logotipo: '', mostrarNome: false }))).toContain('<div class="marca">Doces da Avó</div>');
+    expect(htmlOrcamento(dados({ logotipo: 'invalido', mostrarNome: false }))).toContain('<div class="marca">Doces da Avó</div>');
+  });
+
+  it('ignora um logótipo que não é uma imagem embutida', () => {
+    for (const logotipo of ['https://exemplo.pt/x.png', 'data:image/png;base64,AA"><script>x</script>']) {
+      const html = htmlOrcamento(dados({ logotipo }));
+      expect(html).not.toContain('<img');
+      expect(html).not.toContain('<script>');
+    }
   });
 
   it('usa as quatro cores da opção escolhida', () => {
