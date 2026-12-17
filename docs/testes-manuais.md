@@ -108,6 +108,10 @@ Preparar: o telemóvel deve ter dados de uma versão anterior, para testar a atu
 - [ ] **Calendário** (ícone no campo Data de entrega): sem data abre em hoje; com data abre nessa
       data. Escolher um dia → o campo mostra `dd/mm/aaaa` e o cabeçalho "Guardado ✓". "Sem data"
       apaga a data; Cancelar não muda nada. Com algo escrito no campo, tocar no ícone fecha o teclado.
+- [ ] Adicionar item: os separadores Ingredientes e Materiais mostram cada um a sua lista. Adicionar um
+      material e voltar a abrir: continua em Materiais (também numa receita).
+- [ ] Nos Ingredientes, pesquisar o nome de um material: aparece "Ver 1 em Materiais"; tocar mostra-o,
+      com a pesquisa mantida e o teclado aberto ou fechado sem tapar o botão.
 - [ ] Adicionar um ingrediente em g (ex.: 300 g a 1,20 €/kg = 0,36 €); a pré-visualização bate certo.
 - [ ] Mudar para kg no seletor de unidade e voltar a g.
 - [ ] Adicionar uma linha livre; editá-la; removê-la.

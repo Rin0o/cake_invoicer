@@ -237,7 +237,7 @@ export const en: Textos = {
     guardada: 'Line saved',
     adicionada: 'Line added',
     escolherItem: 'Choose item',
-    pesquisarItem: 'Search ingredient or material',
+    verNoOutro: (n: number, separador: string) => `See ${n} in ${separador}`,
     catalogoVazio: 'The catalogue is empty. Add ingredients and materials in the Catalogue tab.',
     quantidade: 'Quantity',
     quantidadeUsada: 'Quantity used',

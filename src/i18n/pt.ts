@@ -244,7 +244,8 @@ export const pt = {
     guardada: 'Linha guardada',
     adicionada: 'Linha adicionada',
     escolherItem: 'Escolher item',
-    pesquisarItem: 'Pesquisar ingrediente ou material',
+    /** Botão quando a pesquisa só tem resultados na outra categoria (ex.: "Ver 2 em Materiais"). */
+    verNoOutro: (n: number, separador: string) => `Ver ${n} em ${separador}`,
     catalogoVazio: 'O catálogo está vazio. Adicione ingredientes e materiais no separador Catálogo.',
     quantidade: 'Quantidade',
     quantidadeUsada: 'Quantidade usada',

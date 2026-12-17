@@ -237,7 +237,7 @@ export const fr: Textos = {
     guardada: 'Ligne enregistrée',
     adicionada: 'Ligne ajoutée',
     escolherItem: 'Choisir un article',
-    pesquisarItem: 'Rechercher un ingrédient ou du matériel',
+    verNoOutro: (n: number, separador: string) => `Voir ${n} dans ${separador}`,
     catalogoVazio: 'Le catalogue est vide. Ajoutez des ingrédients et du matériel dans l’onglet Catalogue.',
     quantidade: 'Quantité',
     quantidadeUsada: 'Quantité utilisée',

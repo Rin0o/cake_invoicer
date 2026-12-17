@@ -9,7 +9,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { FlatList, ScrollView, StyleSheet, View } from 'react-native';
 import { Button, Divider, HelperText, List, Searchbar, SegmentedButtons, Text, TextInput } from 'react-native-paper';
 
-import { listarItens, type Item } from '@/db/repo';
+import { listarItens, type Item, type TipoItem } from '@/db/repo';
 import {
   centParaTexto,
   formatarDecimal,
@@ -58,9 +58,17 @@ function BotaoRemover({ nome, aoRemover }: { nome: string; aoRemover: () => Prom
 
 // ---------- Escolher item do catálogo ----------
 
+/**
+ * Último separador usado, para adicionar vários itens seguidos da mesma categoria. Só em memória:
+ * ao abrir a app começa nos ingredientes.
+ */
+let ultimoTipo: TipoItem = 'ingrediente';
+
+/** Ingredientes e materiais em separadores; a pesquisa procura no separador aberto. */
 export function EscolherItem({ aoEscolher }: { aoEscolher: (item: Item) => void }) {
   const db = useSQLiteContext();
   const [itens, setItens] = useState<Item[]>([]);
+  const [tipo, setTipo] = useState<TipoItem>(ultimoTipo);
   const [pesquisa, setPesquisa] = useState('');
   const t = textos();
 
@@ -68,35 +76,62 @@ export function EscolherItem({ aoEscolher }: { aoEscolher: (item: Item) => void 
     listarItens(db, { soAtivos: true }).then(setItens).catch(mostrarErro);
   }, [db]);
 
-  const filtrados = useMemo(() => {
+  function mudarTipo(novo: TipoItem) {
+    ultimoTipo = novo;
+    setTipo(novo);
+  }
+
+  /** Itens das duas categorias que correspondem à pesquisa. */
+  const encontrados = useMemo(() => {
     const p = pesquisa.trim().toLocaleLowerCase(t.locale);
     return p ? itens.filter((i) => i.nome.toLocaleLowerCase(t.locale).includes(p)) : itens;
   }, [itens, pesquisa, t.locale]);
 
+  const filtrados = encontrados.filter((i) => i.tipo === tipo);
+  const outroTipo: TipoItem = tipo === 'ingrediente' ? 'material' : 'ingrediente';
+  const noOutro = encontrados.length - filtrados.length;
+  const nomeTipo = { ingrediente: t.catalogo.ingredientes, material: t.catalogo.materiais };
+
   return (
     <View style={styles.flex}>
       <Stack.Screen options={{ title: t.linhas.escolherItem }} />
+      <SegmentedButtons
+        value={tipo}
+        onValueChange={(v) => mudarTipo(v as TipoItem)}
+        style={styles.segmentos}
+        buttons={[
+          { value: 'ingrediente', label: nomeTipo.ingrediente },
+          { value: 'material', label: nomeTipo.material },
+        ]}
+      />
       <Searchbar
-        placeholder={t.linhas.pesquisarItem}
+        placeholder={t.comum.pesquisar}
         value={pesquisa}
         onChangeText={setPesquisa}
         autoFocus
         style={styles.pesquisa}
       />
       <FlatList
+        key={tipo}
         data={filtrados}
         keyExtractor={(i) => String(i.id)}
         keyboardShouldPersistTaps="handled"
         ItemSeparatorComponent={Divider}
         ListEmptyComponent={
-          <Text style={styles.vazio}>
-            {itens.length === 0 ? t.linhas.catalogoVazio : t.comum.nadaEncontrado}
-          </Text>
+          <View>
+            <Text style={styles.vazio}>
+              {itens.length === 0 ? t.linhas.catalogoVazio : t.comum.nadaEncontrado}
+            </Text>
+            {noOutro > 0 ? (
+              <Button mode="contained-tonal" onPress={() => mudarTipo(outroTipo)} style={styles.centro}>
+                {t.linhas.verNoOutro(noOutro, nomeTipo[outroTipo])}
+              </Button>
+            ) : null}
+          </View>
         }
         renderItem={({ item: i }) => (
           <List.Item
             title={i.nome}
-            description={i.tipo === 'material' ? t.comum.material : t.comum.ingrediente}
             onPress={() => aoEscolher(i)}
             right={() => <Text style={styles.centro}>{formatarPrecoUnidade(i.preco_unidade_cent, i.unidade)}</Text>}
           />
@@ -265,6 +300,7 @@ export function FormLivre(p: PropsLivre) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
+  segmentos: { marginHorizontal: espaco.m, marginTop: espaco.m },
   pesquisa: { margin: espaco.m, marginBottom: espaco.s },
   vazio: { textAlign: 'center', margin: espaco.l, color: tema.colors.onSurfaceVariant },
   centro: { alignSelf: 'center' },
