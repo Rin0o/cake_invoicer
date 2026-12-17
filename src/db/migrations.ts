@@ -166,6 +166,22 @@ export const MIGRATIONS: string[] = [
   UPDATE definicoes SET idioma = 'pt'
     WHERE EXISTS (SELECT 1 FROM orcamentos) OR EXISTS (SELECT 1 FROM items) OR EXISTS (SELECT 1 FROM receitas);
   `,
+
+  // v7 — unidade 'm' (comprimento) nos itens. O SQLite não altera um CHECK; troca-se a coluna
+  // em vez de recriar a tabela, porque apagar `items` com as chaves estrangeiras ligadas
+  // tirava o item às linhas dos orçamentos (ON DELETE SET NULL) e falhava nas receitas.
+  `
+  ALTER TABLE items ADD COLUMN unidade_nova TEXT NOT NULL DEFAULT 'un'
+    CHECK (unidade_nova IN ('kg', 'l', 'm', 'un'));
+  UPDATE items SET unidade_nova = unidade;
+  ALTER TABLE items DROP COLUMN unidade;
+  ALTER TABLE items RENAME COLUMN unidade_nova TO unidade;
+  `,
+
+  // v8 — logótipo do negócio no PDF, como data URI (ver src/pdf/logotipo.ts); '' = sem logótipo.
+  `
+  ALTER TABLE definicoes ADD COLUMN logotipo TEXT NOT NULL DEFAULT '';
+  `,
 ];
 
 export const VERSAO_SCHEMA = MIGRATIONS.length;

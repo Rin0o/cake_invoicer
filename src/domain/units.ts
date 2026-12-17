@@ -1,21 +1,22 @@
 import { textos } from '@/i18n';
 
-/** Unidade em que o preço de um item é definido (€/kg, €/l, €/un). */
-export type UnidadeItem = 'kg' | 'l' | 'un';
+/** Unidade em que o preço de um item é definido (€/kg, €/l, €/m, €/un). */
+export type UnidadeItem = 'kg' | 'l' | 'm' | 'un';
 
 /** Unidade em que a quantidade usada pode ser introduzida no orçamento. */
-export type UnidadeEntrada = 'kg' | 'g' | 'l' | 'ml' | 'un';
+export type UnidadeEntrada = 'kg' | 'g' | 'l' | 'ml' | 'm' | 'cm' | 'un';
 
-export const UNIDADES_ITEM: UnidadeItem[] = ['kg', 'l', 'un'];
+export const UNIDADES_ITEM: UnidadeItem[] = ['kg', 'l', 'm', 'un'];
 
 /** Unidades de entrada aceites para cada unidade de item, pela ordem em que são mostradas. */
 export const UNIDADES_ENTRADA: Record<UnidadeItem, UnidadeEntrada[]> = {
   kg: ['g', 'kg'],
   l: ['ml', 'l'],
+  m: ['cm', 'm'],
   un: ['un'],
 };
 
-/** Unidade de entrada sugerida por omissão (normalmente mede-se em g e ml). */
+/** Unidade de entrada sugerida por omissão (normalmente mede-se em g, ml e cm). */
 export function unidadeEntradaPorOmissao(unidade: UnidadeItem): UnidadeEntrada {
   return UNIDADES_ENTRADA[unidade][0];
 }
@@ -25,6 +26,8 @@ const FATOR: Record<UnidadeEntrada, number> = {
   g: 1 / 1000,
   l: 1,
   ml: 1 / 1000,
+  m: 1,
+  cm: 1 / 100,
   un: 1,
 };
 

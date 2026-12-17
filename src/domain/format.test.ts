@@ -122,13 +122,22 @@ describe('unidades', () => {
     expect(paraUnidadeItem(3, 'un', 'un')).toBe(3);
   });
 
-  it('sugere g e ml por omissão', () => {
+  it('converte cm para m e volta', () => {
+    expect(paraUnidadeItem(75, 'cm', 'm')).toBeCloseTo(0.75);
+    expect(paraUnidadeItem(2, 'm', 'm')).toBe(2);
+    expect(deUnidadeItem(0.75, 'cm', 'm')).toBeCloseTo(75);
+    expect(formatarPrecoUnidade(80, 'm')).toBe('0,80 €/m');
+  });
+
+  it('sugere g, ml e cm por omissão', () => {
     expect(unidadeEntradaPorOmissao('kg')).toBe('g');
     expect(unidadeEntradaPorOmissao('l')).toBe('ml');
+    expect(unidadeEntradaPorOmissao('m')).toBe('cm');
     expect(unidadeEntradaPorOmissao('un')).toBe('un');
   });
 
   it('rejeita unidades incompatíveis', () => {
     expect(() => paraUnidadeItem(1, 'ml', 'kg')).toThrow();
+    expect(() => paraUnidadeItem(1, 'cm', 'un')).toThrow();
   });
 });

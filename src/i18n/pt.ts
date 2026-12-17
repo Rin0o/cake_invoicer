@@ -16,8 +16,8 @@ export const pt = {
     exemploData: 'dd/mm/aaaa',
   },
   unidades: {
-    simbolo: { kg: 'kg', g: 'g', l: 'l', ml: 'ml', un: 'un' },
-    nome: { kg: 'kg', l: 'litro', un: 'unidade' },
+    simbolo: { kg: 'kg', g: 'g', l: 'l', ml: 'ml', m: 'm', cm: 'cm', un: 'un' },
+    nome: { kg: 'kg', l: 'litro', m: 'metro', un: 'unidade' },
     /** Unidade em que se costuma medir a quantidade, por extenso. */
     pequena: { kg: 'gramas', l: 'ml' },
     incompativel: (entrada: string, item: string) => `Unidade ${entrada} não é compatível com ${item}`,
@@ -119,6 +119,11 @@ export const pt = {
     ajudaMargem: 'Aplica-se só aos ingredientes e materiais. Pode ser ajustada em cada orçamento.',
     oSeuNegocio: 'O seu negócio',
     ajudaNome: 'Aparece no topo do PDF e no título do resumo em texto. Pode ficar vazio.',
+    logotipo: 'Logótipo no PDF',
+    ajudaLogotipo: 'Aparece no topo do PDF, por cima do nome. Uma imagem PNG com fundo transparente fica melhor.',
+    escolherLogotipo: 'Escolher da galeria',
+    trocarLogotipo: 'Trocar',
+    logotipoInvalido: 'Não foi possível ler a imagem. Escolha outra (PNG ou JPEG).',
     corPdf: 'Cor do PDF',
     contactosPdf: 'Contactos no PDF',
     ajudaContactos: 'Aparecem no fundo do PDF. Os que ficarem vazios não aparecem.',
@@ -163,6 +168,7 @@ export const pt = {
     precoPor: 'O preço é por',
     precoPorUnidade: (unidade: string) => `Preço por ${unidade}`,
     exemploUnidade: (ovos: string, caixa: string) => `Ex.: ovos a ${ovos}, caixa a ${caixa}.`,
+    exemploComprimento: (preco: string) => `Ex.: fita a ${preco}. No orçamento pode indicar a quantidade em cm.`,
     exemploPeso: (preco: string, pequena: string) =>
       `Ex.: farinha a ${preco}. No orçamento pode indicar a quantidade em ${pequena}.`,
     ativo: 'Ativo',

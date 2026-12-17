@@ -40,6 +40,8 @@ export interface Definicoes {
   contacto_facebook: string;
   contacto_tiktok: string;
   contacto_site: string;
+  /** Data URI da imagem, ver src/pdf/logotipo.ts. '' = sem logótipo. */
+  logotipo: string;
   /** 'pt', 'en', 'es', 'fr', ou '' para usar o idioma do telemóvel. Grava-se com `guardarIdioma`. */
   idioma: string;
 }
@@ -50,7 +52,7 @@ export type DefinicoesEditaveis = Omit<Definicoes, 'moeda' | 'idioma'>;
 const CAMPOS_EDITAVEIS = [
   'valor_hora_cent', 'custo_indireto_pct', 'margem_pct', 'nome_negocio', 'pdf_cor',
   'contacto_telefone', 'contacto_email', 'contacto_instagram', 'contacto_facebook',
-  'contacto_tiktok', 'contacto_site',
+  'contacto_tiktok', 'contacto_site', 'logotipo',
 ] as const satisfies readonly (keyof DefinicoesEditaveis)[];
 
 export interface Orcamento {

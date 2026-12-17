@@ -15,7 +15,7 @@ export interface ParametrosOrcamento {
 }
 
 export interface LinhaInput {
-  /** Quantidade na unidade do item (kg, l ou un). */
+  /** Quantidade na unidade do item (kg, l, m ou un). */
   quantidade: number;
   /** Preço por unidade do item, em cêntimos. */
   precoUnitCent: number;

@@ -41,6 +41,13 @@
       "expo-sharing",
       "expo-asset",
       "expo-contacts",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
       "@react-native-community/datetimepicker",
       "./plugins/withAssinaturaRelease",
       "expo-localization"
